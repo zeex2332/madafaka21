@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - joe mama</title>
+    <style>
+        /* CSS Reset & Dasar */
+        * { box-sizing: border-box; } /* Tambahan biar responsif di dalam iframe */
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Desain Card Portfolio */
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 20px;
+            border-top: 5px solid #007bff;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f4f7f6;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 { margin: 0; font-size: 26px; color: #222; }
+        h3 { margin: 5px 0 20px 0; font-size: 16px; color: #007bff; font-weight: 500; }
+        p { font-size: 15px; line-height: 1.6; color: #555; padding: 0 10px; }
+
+        /* Desain Bagian Sertifikat */
+        .cert-section {
+            margin-top: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .cert-section h2 {
+            font-size: 18px;
+            margin-top: 0;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            color: #333;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        ul li {
+            background: #fff;
+            margin-bottom: 8px;
+            padding: 10px 15px;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            font-size: 14px;
+        }
+
+        /* Desain Tombol JS */
+        .btn-action {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0,123,255,0.2);
+            width: 100%;
+            max-width: 250px;
+        }
+        
+        .btn-action:hover { 
+            background-color: #0056b3; 
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img src="data:image/jpeg;base64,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" alt="Foto Profil" class="profile-img">
+        <h1 id="userName">joe mama</h1>
+        <h3>gambling</h3>
+        <p>saya ganteng</p>
+
+        <div class="cert-section">
+            <h2>🏆 Sertifikat & Pencapaian</h2>
+            <ul>
+                    <li>Sertifikat selamat dari covid 19</li>
+                    <li>sertifikat selamat dari kiamat 2012</li>
+                    <li>sertifkat </li>
+            </ul>
+        </div>
+        
+        <button id="contactBtn" class="btn-action">Say Hello!</button>
+    </div>
+
+    <script>
+        // 1. Interaksi Klik Tombol
+        const btn = document.getElementById('contactBtn');
+        btn.addEventListener('click', function() {
+            alert('Akses Diterima! \nTerima kasih sudah melihat portfolio joe mama. \nMari terkoneksi dan berdiskusi seputar Cybersecurity dan Web Development!');
+        });
+
+        // 2. Interaksi Hover Profil Picture
+        const img = document.querySelector('.profile-img');
+        img.addEventListener('dblclick', function() {
+            alert('Status Sistem: Aman. Tidak ada kerentanan terdeteksi pada profil ini.');
+        });
+
+        // 3. Efek Hacker di Console Log
+        console.log('%c[+] System Secured.', 'color: #00ffcc; background: #000; font-size: 14px; padding: 2px 5px;');
+        console.log('%c[+] Portfolio loaded successfully for joe mama.', 'color: #00ffcc; background: #000; font-size: 14px; padding: 2px 5px;');
+    </script>
+</body>
+</html>
